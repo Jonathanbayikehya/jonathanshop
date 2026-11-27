@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f274d">
+<link rel="stylesheet" href="/css/app.css"><title>Point de vente hors connexion · Jonathan Shop</title>
+<style>.offline-card{width:min(940px,100%)}.offline-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:18px}.offline-panel{background:#f8faff;padding:15px;border-radius:12px}.offline-panel h2{margin:0 0 12px}.offline-products{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:9px;margin-top:12px}.offline-products .product-tile{min-height:100px}.offline-alert{background:#fff5df;color:#805000;border:1px solid #f2d697;border-radius:9px;padding:11px;font-size:13px}.offline-form{display:grid;gap:12px}.offline-form>label{display:grid;gap:5px}.offline-form table{min-width:0}.offline-actions{display:flex;gap:9px;align-items:center}.offline-pending{font-size:13px;color:#805000}@media(max-width:760px){.offline-layout{grid-template-columns:1fr}.offline-card{padding:20px}.offline-products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body class="login-page"><main class="login-card offline-card">
+<a href="/" aria-label="Jonathan Shop"><img class="offline-logo" src="/images/logo-full.png" alt="Jonathan Shop — accessoires téléphone et sandales"></a>
+<div class="offline-alert">Mode hors connexion : les écrans déjà ouverts avec Internet restent disponibles et leurs formulaires attendent le retour du réseau. Cette vente rapide est aussi conservée sur cet appareil, puis vérifiée par le serveur avant d’entrer dans la caisse.</div>
+<div class="offline-layout">
+<section class="offline-panel"><div class="filter-row"><input id="offline-search" placeholder="Rechercher un article…"><select id="offline-currency"><option>CDF</option><option>USD</option></select></div>
+<div id="offline-empty" class="empty-state" hidden>Aucun article local n’a été enregistré. Ouvrez la boutique quand Internet est disponible pour charger le catalogue.</div><div id="offline-products" class="offline-products"></div></section>
+<section class="offline-panel"><h2>Vente à synchroniser</h2><form id="offline-pos" class="offline-form">
+<div class="table-wrap"><table><thead><tr><th>Article</th><th>Qté</th><th>Total</th><th></th></tr></thead><tbody id="offline-cart"></tbody></table></div>
+<label>Remise sur le total<input id="offline-discount" type="number" min="0" step="0.01" value="0"></label><div class="total-row"><span>Total à payer</span><strong id="offline-total">0 CDF</strong></div>
+<label>Montant remis par le client<input id="offline-paid" type="number" min="0" step="0.01" value="0"></label>
+<div id="offline-credit" class="offline-form" hidden><label>Nom du client<input id="offline-customer-name" maxlength="160"></label><label>Téléphone du client<input id="offline-customer-phone" maxlength="40"></label></div>
+<div id="offline-message" class="offline-alert" hidden></div><button class="button button-primary button-block button-large">Mettre en attente</button>
+<p class="offline-pending">Ventes en attente sur cet appareil : <strong id="offline-pending-count">0</strong></p></form>
+</section></div>
+<p class="muted">Au retour du réseau, connectez-vous à votre compte. Les ventes en attente seront envoyées à Jonathan Shop et revérifiées avant leur validation.</p>
+</main><script src="/offline-pos.js" defer></script></body></html>

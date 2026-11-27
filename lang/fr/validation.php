@@ -1,0 +1,47 @@
+<?php
+
+return [
+    'accepted' => 'Le champ :attribute doit être accepté.',
+    'array' => 'Le champ :attribute doit être une liste valide.',
+    'confirmed' => 'La confirmation de :attribute ne correspond pas.',
+    'email' => 'Le champ :attribute doit être une adresse e-mail valide.',
+    'exists' => 'La valeur choisie pour :attribute est invalide.',
+    'gt' => [
+        'numeric' => 'Le champ :attribute doit être supérieur à :value.',
+        'string' => 'Le champ :attribute doit contenir plus de :value caractères.',
+        'array' => 'Le champ :attribute doit contenir plus de :value éléments.',
+        'file' => 'Le fichier :attribute doit dépasser :value kilo-octets.',
+    ],
+    'in' => 'La valeur choisie pour :attribute est invalide.',
+    'integer' => 'Le champ :attribute doit être un nombre entier.',
+    'max' => [
+        'numeric' => 'Le champ :attribute ne peut pas dépasser :max.',
+        'string' => 'Le champ :attribute ne peut pas dépasser :max caractères.',
+        'array' => 'Le champ :attribute ne peut pas contenir plus de :max éléments.',
+        'file' => 'Le fichier :attribute ne peut pas dépasser :max kilo-octets.',
+    ],
+    'min' => [
+        'numeric' => 'Le champ :attribute doit être au moins égal à :min.',
+        'string' => 'Le champ :attribute doit contenir au moins :min caractères.',
+        'array' => 'Le champ :attribute doit contenir au moins :min éléments.',
+        'file' => 'Le fichier :attribute doit faire au moins :min kilo-octets.',
+    ],
+    'numeric' => 'Le champ :attribute doit être un nombre.',
+    'required' => 'Le champ :attribute est obligatoire.',
+    'string' => 'Le champ :attribute doit être une chaîne de caractères.',
+    'unique' => 'Cette valeur pour :attribute est déjà utilisée.',
+    'uuid' => 'Le champ :attribute doit être un identifiant valide.',
+    'attributes' => [
+        'amount' => 'montant', 'amount_paid' => 'montant remis', 'actual_cdf' => 'solde compté en CDF',
+        'actual_usd' => 'solde compté en USD', 'attribute_1' => 'pointure ou compatibilité',
+        'attribute_2' => 'couleur ou modèle', 'category' => 'catégorie', 'currency' => 'devise',
+        'customer_name' => 'nom du client', 'customer_phone' => 'téléphone du client', 'default_usd_to_cdf_rate' => 'taux USD/CDF',
+        'discount' => 'remise', 'email' => 'email', 'items' => 'articles', 'label' => 'motif',
+        'login' => 'email ou téléphone', 'low_stock_threshold' => 'seuil d’alerte', 'min_stock_alert' => 'seuil d’alerte',
+        'name' => 'nom', 'opening_cdf' => 'fond initial CDF', 'opening_usd' => 'fond initial USD',
+        'password' => 'mot de passe', 'phone' => 'téléphone', 'purchase_price' => 'prix d’achat',
+        'product_id' => 'article', 'quantity' => 'quantité', 'reason' => 'motif', 'role' => 'rôle',
+        'sale_price' => 'prix de vente', 'shop_name' => 'nom de la boutique', 'stock_qty' => 'stock',
+        'unit_cost' => 'coût unitaire', 'unit_price' => 'prix de vente par article',
+    ],
+];
