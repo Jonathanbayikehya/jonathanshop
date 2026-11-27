@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Jonathan Shop
 
 Application Laravel pour gérer le catalogue, les ventes, les crédits clients, la caisse et les dépenses de Jonathan Shop. Interface mobile en français, devises CDF/USD et socle PWA.
@@ -45,3 +46,6 @@ Une vente mise en attente est revalidée par le serveur lors de la synchronisati
 - Les montants reçus supérieurs au net à payer produisent la monnaie à rendre ; seul le net entre dans la caisse.
 - Le montant disponible pour une vente à crédit diminue le solde dû immédiatement.
 - Les mouvements de stock et la vente sont écrits dans une même transaction.
+=======
+# jonathanshop
+>>>>>>> 7cd7c95c2b752935c47d3c1e413e9afd6f52f722
