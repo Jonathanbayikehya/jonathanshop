@@ -9,7 +9,7 @@
 </head>
 <body>
 <header class="topbar"><button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-sidebar"><span></span><span></span><span></span></button><a class="brand" href="{{ route('dashboard') }}"><span class="brand-mark brand-mark-light"><img src="{{ asset('images/logo-mark.png') }}" alt=""></span><span>{{ \App\Models\Setting::current()->shop_name }}</span></a>
-    <div class="top-actions"><span class="user-pill">{{ auth()->user()->name }} · {{ auth()->user()->role === 'admin' ? 'Administrateur' : 'Vendeur' }}</span><form method="post" action="{{ route('logout') }}">@csrf<button class="button button-light" type="submit">Quitter</button></form></div>
+    <div class="top-actions"><a class="operator-pill" href="{{ route('account.edit') }}" title="Gérer mon compte"><strong>{{ auth()->user()->name }}</strong><small>{{ auth()->user()->role === 'admin' ? 'Administrateur' : 'Opérateur' }}</small></a><form method="post" action="{{ route('logout') }}">@csrf<button class="button button-light" type="submit">Quitter</button></form></div>
 </header>
 <div class="shell"><aside class="sidebar" id="main-sidebar"><nav>
     <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">Tableau de bord</a>
@@ -19,6 +19,7 @@
     <a href="{{ route('credits.index') }}" class="{{ request()->routeIs('credits.*') ? 'active' : '' }}">Ventes à crédit</a>
     <a href="{{ route('cash.index') }}" class="{{ request()->routeIs('cash.*') ? 'active' : '' }}">Caisse</a>
     <a href="{{ route('expenses.index') }}" class="{{ request()->routeIs('expenses.*') ? 'active' : '' }}">Dépenses</a>
+    <a href="{{ route('account.edit') }}" class="{{ request()->routeIs('account.*') ? 'active' : '' }}">Mon compte</a>
     @if(auth()->user()->role === 'admin')
         <a href="{{ route('reports.index') }}" class="{{ request()->routeIs('reports.*') ? 'active' : '' }}">Rapports</a>
         <a href="{{ route('sales.edits.index') }}" class="{{ request()->routeIs('sales.edits.*') ? 'active' : '' }}">Corrections de ventes</a>

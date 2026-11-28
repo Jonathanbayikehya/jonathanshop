@@ -40,6 +40,8 @@ Route::middleware(['auth', \App\Http\Middleware\EnsureDailyCashRegister::class, 
     Route::post('/depenses', [\App\Http\Controllers\ExpenseController::class, 'store'])->name('expenses.store');
     Route::put('/depenses/{expense}', [\App\Http\Controllers\ExpenseController::class, 'update'])->name('expenses.update');
     Route::delete('/depenses/{expense}', [\App\Http\Controllers\ExpenseController::class, 'destroy'])->name('expenses.destroy');
+    Route::get('/mon-compte', [\App\Http\Controllers\UserController::class, 'account'])->name('account.edit');
+    Route::put('/mon-compte', [\App\Http\Controllers\UserController::class, 'updateAccount'])->name('account.update');
     Route::middleware('role:admin')->group(function () {
         Route::get('/rapports', [\App\Http\Controllers\ReportController::class, 'index'])->name('reports.index');
         Route::get('/admin/modifications-ventes', [\App\Http\Controllers\SaleEditAuditController::class, 'index'])->name('sales.edits.index');
