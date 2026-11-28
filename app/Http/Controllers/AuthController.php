@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\DeviceSession;
 use Illuminate\View\View;
 
 class AuthController extends Controller
@@ -31,6 +32,7 @@ class AuthController extends Controller
 
     public function logout(Request $request): RedirectResponse
     {
+        DeviceSession::where('session_id', $request->session()->getId())->update(['revoked_at' => now()]);
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();

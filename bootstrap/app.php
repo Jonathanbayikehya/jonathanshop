@@ -14,6 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'role' => \App\Http\Middleware\EnsureRole::class,
             'offline.action' => \App\Http\Middleware\RememberOfflineAction::class,
+            'track.device' => \App\Http\Middleware\TrackDeviceSession::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {

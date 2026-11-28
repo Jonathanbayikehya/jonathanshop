@@ -26,6 +26,7 @@
         <a href="{{ route('operations.audit.index') }}" class="{{ request()->routeIs('operations.audit.*') ? 'active' : '' }}">Journal des opérations</a>
         <a href="{{ route('settings.edit') }}" class="{{ request()->routeIs('settings.*') ? 'active' : '' }}">Paramètres</a>
         <a href="{{ route('users.index') }}" class="{{ request()->routeIs('users.*') ? 'active' : '' }}">Utilisateurs</a>
+        <a href="{{ route('devices.index') }}" class="{{ request()->routeIs('devices.*') ? 'active' : '' }}">Appareils connectés</a>
     @endif
 </nav><div class="sidebar-note"><img class="sidebar-logo" src="{{ asset('images/logo-full.png') }}" alt="Jonathan Shop — accessoires téléphone et sandales"><small>Gestion simple · CDF / USD</small></div></aside><button class="sidebar-backdrop" id="sidebar-backdrop" type="button" aria-label="Fermer le menu" tabindex="-1"></button>
 <main class="content">

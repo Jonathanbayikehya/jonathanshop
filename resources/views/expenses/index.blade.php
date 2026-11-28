@@ -40,7 +40,7 @@
 <section class="panel"><h2>Historique</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Motif</th><th>Montant</th><th>Devise</th><th>Enregistrée par</th><th>Actions</th></tr></thead><tbody>
 @forelse($expenses as $expense)
     @php($canEdit = !$expense->cancelled_at && $register && $register->id === $expense->cash_register_id && $expense->spent_at->isToday() && (auth()->user()->role === 'admin' || auth()->id() === $expense->user_id))
-    <tr><td>{{ $expense->spent_at->format('d/m/Y H:i') }}</td><td>{{ $expense->label }} @if($expense->cancelled_at)<span class="badge badge-warn">Annulée le {{ $expense->cancelled_at->format('d/m/Y H:i') }}</span>@endif</td><td>{{ number_format($expense->amount,2,',',' ') }}</td><td>{{ $expense->currency }}</td><td>{{ $expense->user->name }}</td><td>
+    <tr class="{{ $expense->cancelled_at ? 'expense-cancelled' : '' }}"><td>{{ $expense->spent_at->format('d/m/Y H:i') }}</td><td>{{ $expense->label }} @if($expense->cancelled_at)<span class="badge badge-warn">Annulée le {{ $expense->cancelled_at->format('d/m/Y H:i') }}</span>@endif</td><td>@if($expense->cancelled_at)<del>{{ number_format($expense->amount,2,',',' ') }}</del> <small class="muted">Non comptée</small>@else{{ number_format($expense->amount,2,',',' ') }}@endif</td><td>{{ $expense->currency }}</td><td>{{ $expense->user->name }}</td><td>
         @if($canEdit)
             <details><summary>Modifier</summary><form method="post" action="{{ route('expenses.update',$expense) }}" class="operation-edit-form">@csrf @method('PUT')
                 <label>Motif<input name="label" maxlength="180" value="{{ $expense->label }}" required></label>

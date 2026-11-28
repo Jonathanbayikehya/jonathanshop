@@ -8,7 +8,7 @@ Route::middleware('guest')->group(function () {
 });
 Route::post('/deconnexion', [\App\Http\Controllers\AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
-Route::middleware(['auth', \App\Http\Middleware\EnsureDailyCashRegister::class, 'offline.action'])->group(function () {
+Route::middleware(['auth', 'track.device', \App\Http\Middleware\EnsureDailyCashRegister::class, 'offline.action'])->group(function () {
     Route::get('/', \App\Http\Controllers\DashboardController::class)->name('dashboard');
     Route::get('/articles', [\App\Http\Controllers\ProductController::class, 'index'])->name('products.index');
     Route::post('/categories', [\App\Http\Controllers\CategoryController::class, 'store'])->middleware('role:admin')->name('categories.store');
@@ -43,6 +43,10 @@ Route::middleware(['auth', \App\Http\Middleware\EnsureDailyCashRegister::class, 
     Route::get('/mon-compte', [\App\Http\Controllers\UserController::class, 'account'])->name('account.edit');
     Route::put('/mon-compte', [\App\Http\Controllers\UserController::class, 'updateAccount'])->name('account.update');
     Route::middleware('role:admin')->group(function () {
+        Route::get('/admin/appareils', [\App\Http\Controllers\DeviceSessionController::class, 'index'])->name('devices.index');
+        Route::put('/admin/appareils/{device}/reconnaitre', [\App\Http\Controllers\DeviceSessionController::class, 'trust'])->name('devices.trust');
+        Route::put('/admin/appareils/{device}/reconnecter', [\App\Http\Controllers\DeviceSessionController::class, 'reconnect'])->name('devices.reconnect');
+        Route::delete('/admin/appareils/{device}', [\App\Http\Controllers\DeviceSessionController::class, 'revoke'])->name('devices.revoke');
         Route::get('/rapports', [\App\Http\Controllers\ReportController::class, 'index'])->name('reports.index');
         Route::get('/admin/modifications-ventes', [\App\Http\Controllers\SaleEditAuditController::class, 'index'])->name('sales.edits.index');
         Route::get('/admin/journal-operations', [\App\Http\Controllers\OperationAuditController::class, 'index'])->name('operations.audit.index');

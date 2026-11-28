@@ -16,7 +16,7 @@
     <article class="stat-card"><span>Recettes des ventes encaissées</span><strong>{{ number_format($salesCollectedCdf,0,',',' ') }} <small>CDF</small></strong><small>Montants reçus au moment de la vente.</small></article>
     <article class="stat-card"><span>Règlements de dettes reçus</span><strong>{{ number_format($debtReceiptsCdf,0,',',' ') }} <small>CDF</small></strong><small>Crédités à la caisse à la date du paiement.</small></article>
     <article class="stat-card"><span>Autres recettes</span><strong>{{ number_format($externalIncomeCdf,0,',',' ') }} <small>CDF</small></strong><small>Apports et autres entrées de caisse.</small></article>
-    <article class="stat-card"><span>Dépenses</span><strong>{{ number_format($expensesCdf,0,',',' ') }} <small>CDF</small></strong><small>Sorties enregistrées pendant la période.</small></article>
+    <article class="stat-card"><span>Dépenses nettes</span><strong>{{ number_format($expensesCdf,0,',',' ') }} <small>CDF</small></strong><small>Dépenses non annulées; les annulations sont déduites.</small></article>
     <article class="stat-card"><span>Remboursements après correction</span><strong>{{ number_format($refundsCdf,0,',',' ') }} <small>CDF</small></strong><small>Somme retirée de la caisse.</small></article>
     <article class="stat-card"><span>Flux net de caisse</span><strong>{{ number_format($cashFlowCdf,0,',',' ') }} <small>CDF</small></strong><small>Recettes − dépenses − remboursements, corrections comprises.</small></article>
     <article class="stat-card"><span>Solde client encore dû</span><strong>{{ number_format($dueCdf,0,',',' ') }} <small>CDF</small></strong><small>Dette liée aux ventes de la période.</small></article>
